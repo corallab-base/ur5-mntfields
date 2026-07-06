@@ -16,6 +16,7 @@ setup(
             [
                 "launch/ur_mntfields_arm_sim.launch.py",
                 "launch/ur_mntfields_arm_gz.launch.py",
+                "launch/ur_mntfields_arm_obstacles_gz.launch.py",
                 "launch/ur_mntfields_arm_real.launch.py",
                 "launch/ur_mntfields_arm_field_test_gz.launch.py",
                 "launch/ur5_box_teleop_gz.launch.py",
@@ -27,6 +28,7 @@ setup(
             f"share/{package_name}/config",
             [
                 "config/sim_scene.yaml",
+                "config/sim_obstacle_boxes.yaml",
                 "config/real_scene.yaml",
                 "config/real_scene_boxes.yaml",
                 "config/initial_positions.yaml",
@@ -35,7 +37,13 @@ setup(
             ],
         ),
         (f"share/{package_name}/rviz", ["rviz/rviz_ur5_sim.rviz"]),
-        (f"share/{package_name}/worlds", ["worlds/ur5_cabinet_world.sdf"]),
+        (
+            f"share/{package_name}/worlds",
+            [
+                "worlds/ur5_cabinet_world.sdf",
+                "worlds/ur5_cabinet_obstacles_world.sdf",
+            ],
+        ),
         (
             f"share/{package_name}/config/ur5",
             [
